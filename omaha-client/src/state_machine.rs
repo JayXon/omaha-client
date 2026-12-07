@@ -1272,11 +1272,11 @@ where
             (self.cup_handler.as_ref(), &request_metadata)
         {
             let signature = handler
-                .verify_response(metadata, &response, metadata.public_key_id)
+                .verify_response(metadata, &response, &metadata.public_key_id)
                 .map_err(|e| {
-                    error!("Could not verify response: {:?}", e);
-                    e
-                })?;
+                error!("Could not verify response: {:?}", e);
+                e
+            })?;
             Some(signature)
         } else {
             None
